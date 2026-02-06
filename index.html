@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>EpicurePOS | Sistema Premium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #C9A96E;
+      --primary-dark: #B08D57;
+      --primary-light: #E8D9B5;
+      --secondary: #1A1F2C;
+      --secondary-light: #2D3548;
+      --accent: #2A9D8F;
+      --danger: #E76F51;
+      --success: #2A9D8F;
+      --warning: #E9C46A;
+      --dark: #0F141E;
+      --light: #F8F9FA;
+      --gray: #8A94A6;
+      --card-bg: rgba(26, 31, 44, 0.95);
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --border-radius: 16px;
+      --shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: var(--light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: fixed;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Mobile First Design */
+    .app-container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100%;
+    }
+
+    /* Mobile Header */
+    .mobile-header {
+      display: none;
+      background: var(--secondary);
+      padding: 1rem;
+      border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    @media (max-width: 768px) {
+      .mobile-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .mobile-menu-btn {
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-size: 1.5rem;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mobile-menu-btn:active {
+      background: rgba(201, 169, 110, 0.1);
+    }
+
+    .mobile-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Mobile Sidebar (Drawer) */
+    .mobile-sidebar {
+      position: fixed;
+      top: 0;
+      left: -280px;
+      width: 280px;
+      height: 100%;
+      background: var(--secondary);
+      z-index: 1001;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid rgba(201, 169, 110, 0.2);
+    }
+
+    .mobile-sidebar.active {
+      left: 0;
+      box-shadow: var(--shadow);
+    }
+
+    .mobile-sidebar-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mobile-sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .mobile-sidebar-logo .logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--secondary);
+    }
+
+    .mobile-close-btn {
+      background: transparent;
+      border: none;
+      color: var(--gray);
+      font-size: 1.5rem;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mobile-close-btn:active {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-nav {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .mobile-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: var(--border-radius);
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+      background: transparent;
+      border: none;
+      color: var(--gray);
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 500;
+      width: 100%;
+    }
+
+    .mobile-nav-item:active {
+      transform: scale(0.98);
+    }
+
+    .mobile-nav-item.active {
+      background: rgba(201, 169, 110, 0.1);
+      color: var(--primary);
+    }
+
+    .mobile-nav-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .mobile-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+
+    .mobile-overlay.active {
+      display: block;
+    }
+
+    /* Main Content Mobile */
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 80px; /* Para el bottom nav */
+      background: linear-gradient(135deg, rgba(15, 20, 30, 0.97) 0%, rgba(26, 31, 44, 0.95) 100%);
+    }
+
+    /* Bottom Navigation Mobile */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--secondary);
+      border-top: 1px solid rgba(201, 169, 110, 0.2);
+      display: flex;
+      justify-content: space-around;
+      padding: 0.75rem 0;
+      z-index: 999;
+      backdrop-filter: blur(10px);
+    }
+
+    .bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      background: transparent;
+      border: none;
+      color: var(--gray);
+      padding: 0.5rem;
+      min-width: 60px;
+      cursor: pointer;
+      transition: var(--transition);
+      border-radius: 12px;
+    }
+
+    .bottom-nav-item:active {
+      background: rgba(201, 169, 110, 0.1);
+      transform: scale(0.95);
+    }
+
+    .bottom-nav-item.active {
+      color: var(--primary);
+    }
+
+    .bottom-nav-icon {
+      font-size: 1.25rem;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bottom-nav-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    /* Page Header Mobile */
+    .page-header-mobile {
+      padding: 1.5rem 1rem 1rem;
+      background: linear-gradient(to bottom, var(--secondary) 0%, transparent 100%);
+    }
+
+    .page-title-mobile {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      background: linear-gradient(135deg, var(--light), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-subtitle-mobile {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    /* Stats Grid Mobile */
+    .stats-grid-mobile {
+      padding: 0 1rem 1rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      gap: 1rem;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .stats-grid-mobile::-webkit-scrollbar {
+      display: none;
+    }
+
+    .stat-card-mobile {
+      min-width: 280px;
+      background: var(--card-bg);
+      border: 1px solid rgba(201, 169, 110, 0.1);
+      border-radius: var(--border-radius);
+      padding: 1.25rem;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .stat-card-mobile::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), transparent);
+    }
+
+    .stat-header-mobile {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .stat-label-mobile {
+      font-size: 0.75rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .stat-icon-mobile {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .stat-icon-mobile.sales { background: rgba(42, 157, 143, 0.2); color: var(--accent); }
+    .stat-icon-mobile.orders { background: rgba(201, 169, 110, 0.2); color: var(--primary); }
+
+    .stat-value-mobile {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-change-mobile {
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .stat-change-mobile.positive { color: var(--success); }
+    .stat-change-mobile.negative { color: var(--danger); }
+
+    /* Content Cards Mobile */
+    .content-card-mobile {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--border-radius);
+      margin: 1rem;
+      overflow: hidden;
+    }
+
+    .card-header-mobile {
+      padding: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-title-mobile {
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-title-mobile i {
+      color: var(--primary);
+    }
+
+    .card-content-mobile {
+      padding: 1.25rem;
+    }
+
+    /* Orders List Mobile */
+    .order-list-mobile {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .order-item-mobile {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .order-item-mobile:active {
+      background: rgba(201, 169, 110, 0.05);
+      border-color: rgba(201, 169, 110, 0.2);
+    }
+
+    .order-left-mobile {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .order-table-mobile {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    .order-info-mobile h4 {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      font-size: 0.95rem;
+    }
+
+    .order-meta-mobile {
+      font-size: 0.8rem;
+      color: var(--gray);
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .order-right-mobile {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .order-total-mobile {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .status-badge-mobile {
+      display: inline-block;
+      padding: 0.4rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-pending { background: rgba(233, 196, 106, 0.2); color: var(--warning); }
+    .status-preparing { background: rgba(42, 157, 143, 0.2); color: var(--accent); }
+
+    /* Tables Grid Mobile */
+    .tables-grid-mobile {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      padding: 1rem;
+    }
+
+    .table-card-mobile {
+      background: var(--card-bg);
+      border: 2px solid;
+      border-radius: var(--border-radius);
+      padding: 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .table-card-mobile:active {
+      transform: scale(0.98);
+    }
+
+    .table-card-mobile::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .table-card-mobile.available {
+      border-color: rgba(42, 157, 143, 0.3);
+    }
+    .table-card-mobile.available::before { background: var(--success); }
+
+    .table-card-mobile.occupied {
+      border-color: rgba(201, 169, 110, 0.3);
+    }
+    .table-card-mobile.occupied::before { background: var(--primary); }
+
+    .table-number-mobile {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--light), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .table-name-mobile {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      font-size: 0.9rem;
+    }
+
+    .table-capacity-mobile {
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin-bottom: 0.5rem;
+    }
+
+    .table-status-mobile {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .table-status-mobile.available {
+      background: rgba(42, 157, 143, 0.2);
+      color: var(--success);
+    }
+
+    .table-status-mobile.occupied {
+      background: rgba(201, 169, 110, 0.2);
+      color: var(--primary);
+    }
+
+    /* Menu Grid Mobile */
+    .menu-grid-mobile {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+      padding: 1rem;
+    }
+
+    .menu-card-mobile {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .menu-card-mobile:active {
+      transform: scale(0.98);
+    }
+
+    .menu-image-mobile {
+      height: 120px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-image-mobile::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.3));
+    }
+
+    .menu-content-mobile {
+      padding: 1rem;
+    }
+
+    .menu-name-mobile {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .menu-category-mobile {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      background: rgba(201, 169, 110, 0.1);
+      color: var(--primary);
+      border-radius: 12px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-price-mobile {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Buttons Mobile */
+    .btn-mobile {
+      padding: 0.875rem 1.5rem;
+      border-radius: 50px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: 0.5px;
+      width: 100%;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+
+    .btn-mobile:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary-mobile {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: var(--secondary);
+    }
+
+    /* Quick Actions Bar */
+    .quick-actions {
+      position: fixed;
+      bottom: 70px;
+      right: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      z-index: 998;
+    }
+
+    .quick-action-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border: none;
+      color: var(--secondary);
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(201, 169, 110, 0.3);
+    }
+
+    .quick-action-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Modal Mobile */
+    .modal-mobile-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1002;
+      backdrop-filter: blur(10px);
+      padding: 1rem;
+    }
+
+    .modal-mobile {
+      background: var(--secondary);
+      border-radius: var(--border-radius);
+      width: 100%;
+      max-width: 500px;
+      border: 1px solid rgba(201, 169, 110, 0.2);
+      box-shadow: var(--shadow);
+      max-height: 90vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-header-mobile {
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      background: var(--secondary);
+      z-index: 1;
+    }
+
+    .modal-title-mobile {
+      font-size: 1.25rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .modal-close-mobile {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: transparent;
+      border: none;
+      color: var(--gray);
+      font-size: 1.5rem;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .modal-body-mobile {
+      padding: 1.5rem;
+    }
+
+    /* Form Inputs Mobile */
+    .input-group-mobile {
+      margin-bottom: 1.25rem;
+    }
+
+    .input-label-mobile {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--gray);
+    }
+
+    .input-field-mobile {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: var(--light);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .input-field-mobile:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: rgba(201, 169, 110, 0.05);
+    }
+
+    /* Search Bar Mobile */
+    .search-bar-mobile {
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      background: var(--secondary);
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .search-container-mobile {
+      position: relative;
+    }
+
+    .search-input-mobile {
+      width: 100%;
+      padding: 0.875rem 1rem 0.875rem 3rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50px;
+      color: var(--light);
+      font-size: 0.95rem;
+    }
+
+    .search-input-mobile:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .search-icon-mobile {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray);
+    }
+
+    /* Tabs Mobile */
+    .tabs-mobile {
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 0.5rem;
+      padding: 1rem;
+      background: var(--secondary);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .tabs-mobile::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-mobile {
+      padding: 0.75rem 1.25rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50px;
+      color: var(--gray);
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .tab-mobile:active {
+      transform: scale(0.98);
+    }
+
+    .tab-mobile.active {
+      background: rgba(201, 169, 110, 0.1);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Swipe Hint */
+    .swipe-hint {
+      position: absolute;
+      bottom: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      animation: swipeHint 2s infinite;
+    }
+
+    @keyframes swipeHint {
+      0%, 100% { transform: translateX(-50%); }
+      50% { transform: translateX(calc(-50% + 10px)); }
+    }
+
+    /* Demo Watermark Mobile */
+    .demo-watermark-mobile {
+      position: fixed;
+      bottom: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(201, 169, 110, 0.1);
+      border: 1px solid rgba(201, 169, 110, 0.3);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      color: var(--primary);
+      z-index: 999;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Desktop Styles (Hidden on Mobile) */
+    @media (min-width: 769px) {
+      .mobile-header,
+      .bottom-nav,
+      .quick-actions,
+      .mobile-sidebar,
+      .swipe-hint {
+        display: none !important;
+      }
+      
+      .app-container {
+        flex-direction: row;
+      }
+      
+      .main-content {
+        padding-bottom: 0;
+      }
+    }
+
+    /* Animation for mobile */
+    @keyframes slideIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .slide-in {
+      animation: slideIn 0.3s ease forwards;
+    }
+
+    /* Prevent text selection on buttons */
+    .no-select {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    /* Touch-friendly sizes */
+    button,
+    .btn-mobile,
+    .tab-mobile,
+    .mobile-nav-item,
+    .bottom-nav-item {
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    /* iOS Safari specific */
+    @supports (-webkit-touch-callout: none) {
+      .main-content {
+        padding-bottom: calc(80px + env(safe-area-inset-bottom));
+      }
+      
+      .bottom-nav {
+        padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+      }
+      
+      .quick-actions {
+        bottom: calc(70px + env(safe-area-inset-bottom));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile Header -->
+  <div class="mobile-header">
+    <button class="mobile-menu-btn" id="mobileMenuBtn">
+      <i class="fas fa-bars"></i>
+    </button>
+    <div class="mobile-logo">EpicurePOS</div>
+    <button class="mobile-menu-btn" id="mobileNotificationsBtn">
+      <i class="fas fa-bell"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Sidebar Drawer -->
+  <div class="mobile-sidebar" id="mobileSidebar">
+    <div class="mobile-sidebar-header">
+      <div class="mobile-sidebar-logo">
+        <div class="logo">
+          <i class="fas fa-utensils"></i>
+        </div>
+        <div class="mobile-logo">EpicurePOS</div>
+      </div>
+      <button class="mobile-close-btn" id="mobileCloseBtn">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <nav class="mobile-nav">
+      <button class="mobile-nav-item active" data-view="dashboard">
+        <div class="mobile-nav-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <span>Dashboard</span>
+      </button>
+      
+      <button class="mobile-nav-item" data-view="tables">
+        <div class="mobile-nav-icon">
+          <i class="fas fa-chair"></i>
+        </div>
+        <span>Mesas</span>
+      </button>
+      
+      <button class="mobile-nav-item" data-view="menu">
+        <div class="mobile-nav-icon">
+          <i class="fas fa-book-open"></i>
+        </div>
+        <span>Menú</span>
+      </button>
+      
+      <button class="mobile-nav-item" data-view="orders">
+        <div class="mobile-nav-icon">
+          <i class="fas fa-receipt"></i>
+        </div>
+        <span>Pedidos</span>
+      </button>
+      
+      <button class="mobile-nav-item" data-view="invoices">
+        <div class="mobile-nav-icon">
+          <i class="fas fa-file-invoice-dollar"></i>
+        </div>
+        <span>Facturación</span>
+      </button>
+      
+      <button class="mobile-nav-item" data-view="reports">
+        <div class="mobile-nav-icon">
+          <i class="fas fa-chart-pie"></i>
+        </div>
+        <span>Reportes</span>
+      </button>
+      
+      <button class="mobile-nav-item" data-view="settings">
+        <div class="mobile-nav-icon">
+          <i class="fas fa-cog"></i>
+        </div>
+        <span>Configuración</span>
+      </button>
+      
+      <div style="margin-top: auto; padding: 1rem;">
+        <div style="text-align: center; font-size: 0.75rem; color: var(--gray); margin-bottom: 0.5rem;">
+          Versión DEMO Premium
+        </div>
+        <button class="btn-mobile btn-primary-mobile" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i>
+          Cerrar Sesión
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Overlay for sidebar -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- Main Content -->
+  <div class="main-content" id="mainContent">
+    <!-- Dashboard View -->
+    <section id="dashboard" class="view-section active">
+      <div class="page-header-mobile">
+        <h1 class="page-title-mobile">Dashboard</h1>
+        <p class="page-subtitle-mobile">Resumen de operaciones del día</p>
+      </div>
+
+      <!-- Scrollable Stats -->
+      <div class="stats-grid-mobile">
+        <div class="stat-card-mobile slide-in">
+          <div class="stat-header-mobile">
+            <span class="stat-label-mobile">Ventas Hoy</span>
+            <div class="stat-icon-mobile sales">
+              <i class="fas fa-dollar-sign"></i>
+            </div>
+          </div>
+          <div class="stat-value-mobile">$2,845.60</div>
+          <div class="stat-change-mobile positive">
+            <i class="fas fa-arrow-up"></i>
+            +15.2%
+          </div>
+        </div>
+        
+        <div class="stat-card-mobile slide-in" style="animation-delay: 0.1s;">
+          <div class="stat-header-mobile">
+            <span class="stat-label-mobile">Pedidos</span>
+            <div class="stat-icon-mobile orders">
+              <i class="fas fa-clipboard-list"></i>
+            </div>
+          </div>
+          <div class="stat-value-mobile">24</div>
+          <div class="stat-change-mobile positive">
+            <i class="fas fa-arrow-up"></i>
+            +8.3%
+          </div>
+        </div>
+        
+        <div class="stat-card-mobile slide-in" style="animation-delay: 0.2s;">
+          <div class="stat-header-mobile">
+            <span class="stat-label-mobile">Clientes</span>
+            <div class="stat-icon-mobile">
+              <i class="fas fa-users"></i>
+            </div>
+          </div>
+          <div class="stat-value-mobile">156</div>
+          <div class="stat-change-mobile positive">
+            <i class="fas fa-arrow-up"></i>
+            +22.1%
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Card -->
+      <div class="content-card-mobile slide-in" style="animation-delay: 0.3s;">
+        <div class="card-header-mobile">
+          <h3 class="card-title-mobile">
+            <i class="fas fa-clock"></i>
+            Pedidos Activos
+          </h3>
+          <span style="font-size: 0.875rem; color: var(--primary);">4</span>
+        </div>
+        <div class="card-content-mobile">
+          <div class="order-list-mobile">
+            <div class="order-item-mobile" onclick="openOrderModal('ORD-001')">
+              <div class="order-left-mobile">
+                <div class="order-table-mobile">5</div>
+                <div class="order-info-mobile">
+                  <h4>ORD-001</h4>
+                  <div class="order-meta-mobile">
+                    <span>4 items</span>
+                    <span>•</span>
+                    <span>15 min</span>
+                  </div>
+                </div>
+              </div>
+              <div class="order-right-mobile">
+                <div class="order-total-mobile">$84.50</div>
+                <span class="status-badge-mobile status-preparing">Preparando</span>
+              </div>
+            </div>
+            
+            <div class="order-item-mobile" onclick="openOrderModal('ORD-002')">
+              <div class="order-left-mobile">
+                <div class="order-table-mobile">3</div>
+                <div class="order-info-mobile">
+                  <h4>ORD-002</h4>
+                  <div class="order-meta-mobile">
+                    <span>2 items</span>
+                    <span>•</span>
+                    <span>8 min</span>
+                  </div>
+                </div>
+              </div>
+              <div class="order-right-mobile">
+                <div class="order-total-mobile">$45.00</div>
+                <span class="status-badge-mobile status-ready">Listo</span>
+              </div>
+            </div>
+            
+            <div class="order-item-mobile" onclick="openOrderModal('ORD-003')">
+              <div class="order-left-mobile">
+                <div class="order-table-mobile">8</div>
+                <div class="order-info-mobile">
+                  <h4>ORD-003</h4>
+                  <div class="order-meta-mobile">
+                    <span>6 items</span>
+                    <span>•</span>
+                    <span>22 min</span>
+                  </div>
+                </div>
+              </div>
+              <div class="order-right-mobile">
+                <div class="order-total-mobile">$128.75</div>
+                <span class="status-badge-mobile status-pending">Pendiente</span>
+              </div>
+            </div>
+          </div>
+          
+          <button class="btn-mobile btn-primary-mobile" style="margin-top: 1rem;" onclick="showView('orders')">
+            <i class="fas fa-eye"></i>
+            Ver Todos los Pedidos
+          </button>
+        </div>
+      </div>
+
+      <!-- Popular Items -->
+      <div class="content-card-mobile slide-in" style="animation-delay: 0.4s;">
+        <div class="card-header-mobile">
+          <h3 class="card-title-mobile">
+            <i class="fas fa-fire"></i>
+            Más Vendidos Hoy
+          </h3>
+        </div>
+        <div class="card-content-mobile">
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: rgba(255,255,255,0.03); border-radius: 12px;">
+              <div>
+                <div style="font-weight: 600; margin-bottom: 0.25rem;">Ceviche de Camarón</div>
+                <div style="font-size: 0.8rem; color: var(--gray);">15 pedidos</div>
+              </div>
+              <div style="font-weight: 700; color: var(--primary);">$12.50</div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: rgba(255,255,255,0.03); border-radius: 12px;">
+              <div>
+                <div style="font-weight: 600; margin-bottom: 0.25rem;">Seco de Pollo</div>
+                <div style="font-size: 0.8rem; color: var(--gray);">12 pedidos</div>
+              </div>
+              <div style="font-weight: 700; color: var(--primary);">$9.50</div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: rgba(255,255,255,0.03); border-radius: 12px;">
+              <div>
+                <div style="font-weight: 600; margin-bottom: 0.25rem;">Churrasco</div>
+                <div style="font-size: 0.8rem; color: var(--gray);">9 pedidos</div>
+              </div>
+              <div style="font-weight: 700; color: var(--primary);">$15.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tables View -->
+    <section id="tables" class="view-section">
+      <div class="page-header-mobile">
+        <h1 class="page-title-mobile">Mesas</h1>
+        <p class="page-subtitle-mobile">Selecciona una mesa para crear pedido</p>
+      </div>
+
+      <div class="tabs-mobile">
+        <button class="tab-mobile active" data-filter="all">Todas</button>
+        <button class="tab-mobile" data-filter="available">Disponibles</button>
+        <button class="tab-mobile" data-filter="occupied">Ocupadas</button>
+        <button class="tab-mobile" data-filter="reserved">Reservadas</button>
+      </div>
+
+      <div class="tables-grid-mobile">
+        <div class="table-card-mobile available" onclick="openTableModal(1)">
+          <div class="table-number-mobile">1</div>
+          <div class="table-name-mobile">Mesa 1</div>
+          <div class="table-capacity-mobile">👥 4 personas</div>
+          <span class="table-status-mobile available">Disponible</span>
+        </div>
+        
+        <div class="table-card-mobile occupied" onclick="openTableModal(2)">
+          <div class="table-number-mobile">2</div>
+          <div class="table-name-mobile">Mesa 2</div>
+          <div class="table-capacity-mobile">👥 6 personas</div>
+          <span class="table-status-mobile occupied">Ocupada</span>
+        </div>
+        
+        <div class="table-card-mobile available" onclick="openTableModal(3)">
+          <div class="table-number-mobile">3</div>
+          <div class="table-name-mobile">Mesa 3</div>
+          <div class="table-capacity-mobile">👥 2 personas</div>
+          <span class="table-status-mobile available">Disponible</span>
+        </div>
+        
+        <div class="table-card-mobile occupied" onclick="openTableModal(4)">
+          <div class="table-number-mobile">4</div>
+          <div class="table-name-mobile">Mesa 4</div>
+          <div class="table-capacity-mobile">👥 8 personas</div>
+          <span class="table-status-mobile occupied">Ocupada</span>
+        </div>
+        
+        <div class="table-card-mobile available" onclick="openTableModal(5)">
+          <div class="table-number-mobile">5</div>
+          <div class="table-name-mobile">Mesa 5</div>
+          <div class="table-capacity-mobile">👥 4 personas</div>
+          <span class="table-status-mobile available">Disponible</span>
+        </div>
+        
+        <div class="table-card-mobile reserved" onclick="openTableModal(6)">
+          <div class="table-number-mobile">6</div>
+          <div class="table-name-mobile">Mesa 6</div>
+          <div class="table-capacity-mobile">👥 6 personas</div>
+          <span class="table-status-mobile reserved">Reservada</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu View -->
+    <section id="menu" class="view-section">
+      <div class="search-bar-mobile">
+        <div class="search-container-mobile">
+          <i class="fas fa-search search-icon-mobile"></i>
+          <input type="text" class="search-input-mobile" placeholder="Buscar productos..." id="menuSearch">
+        </div>
+      </div>
+
+      <div class="page-header-mobile" style="padding-top: 0.5rem;">
+        <h1 class="page-title-mobile">Menú</h1>
+        <p class="page-subtitle-mobile">Gestiona productos y precios</p>
+      </div>
+
+      <div class="tabs-mobile">
+        <button class="tab-mobile active" data-category="all">Todos</button>
+        <button class="tab-mobile" data-category="appetizers">Entradas</button>
+        <button class="tab-mobile" data-category="mains">Platos Fuertes</button>
+        <button class="tab-mobile" data-category="drinks">Bebidas</button>
+        <button class="tab-mobile" data-category="desserts">Postres</button>
+      </div>
+
+      <div class="menu-grid-mobile">
+        <div class="menu-card-mobile" onclick="openProductModal('Ceviche de Camarón')">
+          <div class="menu-image-mobile">🦐</div>
+          <div class="menu-content-mobile">
+            <div class="menu-name-mobile">Ceviche de Camarón</div>
+            <span class="menu-category-mobile">Entradas</span>
+            <div class="menu-price-mobile">$12.50</div>
+          </div>
+        </div>
+        
+        <div class="menu-card-mobile" onclick="openProductModal('Seco de Pollo')">
+          <div class="menu-image-mobile">🍗</div>
+          <div class="menu-content-mobile">
+            <div class="menu-name-mobile">Seco de Pollo</div>
+            <span class="menu-category-mobile">Platos Fuertes</span>
+            <div class="menu-price-mobile">$9.50</div>
+          </div>
+        </div>
+        
+        <div class="menu-card-mobile" onclick="openProductModal('Churrasco')">
+          <div class="menu-image-mobile">🥩</div>
+          <div class="menu-content-mobile">
+            <div class="menu-name-mobile">Churrasco</div>
+            <span class="menu-category-mobile">Platos Fuertes</span>
+            <div class="menu-price-mobile">$15.00</div>
+          </div>
+        </div>
+        
+        <div class="menu-card-mobile" onclick="openProductModal('Encebollado')">
+          <div class="menu-image-mobile">🍲</div>
+          <div class="menu-content-mobile">
+            <div class="menu-name-mobile">Encebollado</div>
+            <span class="menu-category-mobile">Sopas</span>
+            <div class="menu-price-mobile">$8.00</div>
+          </div>
+        </div>
+        
+        <div class="menu-card-mobile" onclick="openProductModal('Camarones al Ajillo')">
+          <div class="menu-image-mobile">🧄</div>
+          <div class="menu-content-mobile">
+            <div class="menu-name-mobile">Camarones al Ajillo</div>
+            <span class="menu-category-mobile">Mariscos</span>
+            <div class="menu-price-mobile">$16.00</div>
+          </div>
+        </div>
+        
+        <div class="menu-card-mobile" onclick="openProductModal('Tres Leches')">
+          <div class="menu-image-mobile">🍰</div>
+          <div class="menu-content-mobile">
+            <div class="menu-name-mobile">Tres Leches</div>
+            <span class="menu-category-mobile">Postres</span>
+            <div class="menu-price-mobile">$5.00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Orders View -->
+    <section id="orders" class="view-section">
+      <div class="page-header-mobile">
+        <h1 class="page-title-mobile">Pedidos</h1>
+        <p class="page-subtitle-mobile">Gestiona y actualiza pedidos</p>
+      </div>
+
+      <div class="tabs-mobile">
+        <button class="tab-mobile active" data-status="all">Todos <span style="background: rgba(201,169,110,0.2); padding: 2px 8px; border-radius: 10px; margin-left: 4px;">6</span></button>
+        <button class="tab-mobile" data-status="pending">Pendiente <span style="background: rgba(233,196,106,0.2); padding: 2px 8px; border-radius: 10px; margin-left: 4px;">2</span></button>
+        <button class="tab-mobile" data-status="preparing">Preparando <span style="background: rgba(42,157,143,0.2); padding: 2px 8px; border-radius: 10px; margin-left: 4px;">3</span></button>
+        <button class="tab-mobile" data-status="ready">Listo <span style="background: rgba(42,157,143,0.3); padding: 2px 8px; border-radius: 10px; margin-left: 4px;">1</span></button>
+      </div>
+
+      <div class="content-card-mobile" style="margin: 1rem;">
+        <div class="card-header-mobile">
+          <h3 class="card-title-mobile">
+            <i class="fas fa-clock"></i>
+            Pedidos Activos
+          </h3>
+          <button class="btn-mobile btn-primary-mobile" style="padding: 0.5rem 1rem; font-size: 0.8rem;" onclick="openNewOrderModal()">
+            <i class="fas fa-plus"></i>
+            Nuevo
+          </button>
+        </div>
+        <div class="card-content-mobile">
+          <div class="order-list-mobile">
+            <!-- Orders will be loaded here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Invoices View -->
+    <section id="invoices" class="view-section">
+      <div class="page-header-mobile">
+        <h1 class="page-title-mobile">Facturación</h1>
+        <p class="page-subtitle-mobile">Facturación electrónica SRI</p>
+      </div>
+
+      <div class="content-card-mobile" style="margin: 1rem;">
+        <div class="card-header-mobile">
+          <h3 class="card-title-mobile">
+            <i class="fas fa-file-invoice"></i>
+            Facturas Hoy
+          </h3>
+          <button class="btn-mobile btn-primary-mobile" style="padding: 0.5rem 1rem; font-size: 0.8rem;" onclick="openNewInvoiceModal()">
+            <i class="fas fa-plus"></i>
+            Nueva
+          </button>
+        </div>
+        <div class="card-content-mobile">
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px;">
+              <div>
+                <div style="font-weight: 600; margin-bottom: 0.25rem; font-size: 0.9rem;">FAC-001-001-000000123</div>
+                <div style="font-size: 0.8rem; color: var(--gray);">Juan Pérez • $156.80</div>
+              </div>
+              <span class="status-badge-mobile status-ready">Autorizada</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px;">
+              <div>
+                <div style="font-weight: 600; margin-bottom: 0.25rem; font-size: 0.9rem;">FAC-001-001-000000122</div>
+                <div style="font-size: 0.8rem; color: var(--gray);">María García • $89.50</div>
+              </div>
+              <span class="status-badge-mobile status-ready">Autorizada</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px;">
+              <div>
+                <div style="font-weight: 600; margin-bottom: 0.25rem; font-size: 0.9rem;">FAC-001-001-000000121</div>
+                <div style="font-size: 0.8rem; color: var(--gray);">Cons. Final • $45.00</div>
+              </div>
+              <span class="status-badge-mobile status-pending">Pendiente</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reports View -->
+    <section id="reports" class="view-section">
+      <div class="page-header-mobile">
+        <h1 class="page-title-mobile">Reportes</h1>
+        <p class="page-subtitle-mobile">Análisis y estadísticas</p>
+      </div>
+
+      <div class="content-card-mobile" style="margin: 1rem;">
+        <div class="card-content-mobile">
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <button class="btn-mobile" style="background: rgba(42,157,143,0.1); color: var(--accent); justify-content: flex-start;" onclick="generateReport('sales')">
+              <i class="fas fa-chart-line"></i>
+              Reporte de Ventas
+            </button>
+            
+            <button class="btn-mobile" style="background: rgba(201,169,110,0.1); color: var(--primary); justify-content: flex-start;" onclick="generateReport('inventory')">
+              <i class="fas fa-boxes"></i>
+              Reporte de Inventario
+            </button>
+            
+            <button class="btn-mobile" style="background: rgba(233,196,106,0.1); color: var(--warning); justify-content: flex-start;" onclick="generateReport('products')">
+              <i class="fas fa-utensils"></i>
+              Productos Más Vendidos
+            </button>
+            
+            <button class="btn-mobile" style="background: rgba(231,111,81,0.1); color: var(--danger); justify-content: flex-start;" onclick="generateReport('clients')">
+              <i class="fas fa-users"></i>
+              Reporte de Clientes
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings View -->
+    <section id="settings" class="view-section">
+      <div class="page-header-mobile">
+        <h1 class="page-title-mobile">Configuración</h1>
+        <p class="page-subtitle-mobile">Ajustes del sistema</p>
+      </div>
+
+      <div class="content-card-mobile" style="margin: 1rem;">
+        <div class="card-content-mobile">
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div class="input-group-mobile">
+              <label class="input-label-mobile">RUC Empresa</label>
+              <input type="text" class="input-field-mobile" value="0999999999001">
+            </div>
+            
+            <div class="input-group-mobile">
+              <label class="input-label-mobile">Nombre Comercial</label>
+              <input type="text" class="input-field-mobile" value="Restaurante DEMO">
+            </div>
+            
+            <div class="input-group-mobile">
+              <label class="input-label-mobile">Dirección</label>
+              <input type="text" class="input-field-mobile" value="Av. Principal 123, Quito">
+            </div>
+            
+            <div class="input-group-mobile">
+              <label class="input-label-mobile">Teléfono</label>
+              <input type="tel" class="input-field-mobile" value="+593 2 1234567">
+            </div>
+            
+            <button class="btn-mobile btn-primary-mobile" onclick="saveSettings()">
+              <i class="fas fa-save"></i>
+              Guardar Cambios
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="bottom-nav-item active" data-view="dashboard">
+      <div class="bottom-nav-icon">
+        <i class="fas fa-chart-line"></i>
+      </div>
+      <div class="bottom-nav-label">Dashboard</div>
+    </button>
+    
+    <button class="bottom-nav-item" data-view="tables">
+      <div class="bottom-nav-icon">
+        <i class="fas fa-chair"></i>
+      </div>
+      <div class="bottom-nav-label">Mesas</div>
+    </button>
+    
+    <button class="bottom-nav-item" data-view="orders">
+      <div class="bottom-nav-icon">
+        <i class="fas fa-receipt"></i>
+      </div>
+      <div class="bottom-nav-label">Pedidos</div>
+    </button>
+    
+    <button class="bottom-nav-item" data-view="menu">
+      <div class="bottom-nav-icon">
+        <i class="fas fa-book-open"></i>
+      </div>
+      <div class="bottom-nav-label">Menú</div>
+    </button>
+    
+    <button class="bottom-nav-item" data-view="more">
+      <div class="bottom-nav-icon">
+        <i class="fas fa-ellipsis-h"></i>
+      </div>
+      <div class="bottom-nav-label">Más</div>
+    </button>
+  </nav>
+
+  <!-- Quick Actions (Floating Buttons) -->
+  <div class="quick-actions">
+    <button class="quick-action-btn" onclick="openNewOrderModal()" title="Nuevo Pedido">
+      <i class="fas fa-plus"></i>
+    </button>
+    <button class="quick-action-btn" onclick="openScannerModal()" title="Escanear QR">
+      <i class="fas fa-qrcode"></i>
+    </button>
+  </div>
+
+  <!-- Swipe Hint -->
+  <div class="swipe-hint" id="swipeHint">
+    <i class="fas fa-arrow-left"></i>
+    Desliza para más estadísticas
+    <i class="fas fa-arrow-right"></i>
+  </div>
+
+  <!-- Demo Watermark -->
+  <div class="demo-watermark-mobile">
+    VERSIÓN DEMO PREMIUM
+  </div>
+
+  <!-- Modals -->
+  <div id="orderModal" class="modal-mobile-overlay" style="display: none;">
+    <div class="modal-mobile">
+      <div class="modal-header-mobile">
+        <h3 class="modal-title-mobile">
+          <i class="fas fa-receipt"></i>
+          Detalles del Pedido
+        </h3>
+        <button class="modal-close-mobile" onclick="closeModal('orderModal')">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body-mobile">
+        <!-- Order details will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <div id="tableModal" class="modal-mobile-overlay" style="display: none;">
+    <div class="modal-mobile">
+      <div class="modal-header-mobile">
+        <h3 class="modal-title-mobile">
+          <i class="fas fa-chair"></i>
+          Detalles de Mesa
+        </h3>
+        <button class="modal-close-mobile" onclick="closeModal('tableModal')">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body-mobile">
+        <!-- Table details will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile Navigation
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileSidebar = document.getElementById('mobileSidebar');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+    const bottomNavItems = document.querySelectorAll('.bottom-nav-item');
+    const navItems = document.querySelectorAll('.mobile-nav-item');
+    const viewSections = document.querySelectorAll('.view-section');
+    const pageTitle = document.querySelector('.page-title-mobile');
+
+    // Open mobile sidebar
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileSidebar.classList.add('active');
+      mobileOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+
+    // Close mobile sidebar
+    function closeSidebar() {
+      mobileSidebar.classList.remove('active');
+      mobileOverlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    mobileCloseBtn.addEventListener('click', closeSidebar);
+    mobileOverlay.addEventListener('click', closeSidebar);
+
+    // Navigation function
+    function showView(viewId) {
+      // Update active view section
+      viewSections.forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(viewId).classList.add('active');
+
+      // Update active nav items
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.dataset.view === viewId) {
+          item.classList.add('active');
+        }
+      });
+
+      // Update active bottom nav items
+      bottomNavItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.dataset.view === viewId) {
+          item.classList.add('active');
+        }
+      });
+
+      // Update page title
+      const titles = {
+        'dashboard': 'Dashboard',
+        'tables': 'Mesas',
+        'menu': 'Menú',
+        'orders': 'Pedidos',
+        'invoices': 'Facturación',
+        'reports': 'Reportes',
+        'settings': 'Configuración'
+      };
+      pageTitle.textContent = titles[viewId] || 'EpicurePOS';
+
+      // Close sidebar on mobile
+      if (window.innerWidth <= 768) {
+        closeSidebar();
+      }
+
+      // Scroll to top
+      document.querySelector('.main-content').scrollTop = 0;
+    }
+
+    // Set up navigation event listeners
+    navItems.forEach(item => {
+      item.addEventListener('click', () => {
+        showView(item.dataset.view);
+      });
+    });
+
+    bottomNavItems.forEach(item => {
+      item.addEventListener('click', () => {
+        if (item.dataset.view === 'more') {
+          mobileMenuBtn.click();
+        } else {
+          showView(item.dataset.view);
+        }
+      });
+    });
+
+    // Modal functions
+    function openModal(modalId) {
+      document.getElementById(modalId).style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    // Demo modals
+    function openOrderModal(orderId) {
+      const modalBody = document.querySelector('#orderModal .modal-body-mobile');
+      modalBody.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div>
+            <h4 style="margin-bottom: 0.5rem; color: var(--primary);">${orderId}</h4>
+            <p style="color: var(--gray); font-size: 0.9rem;">Mesa 5 • 15 minutos</p>
+          </div>
+          
+          <div>
+            <h5 style="margin-bottom: 1rem; font-size: 1rem;">Items:</h5>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <div style="display: flex; justify-content: space-between;">
+                <span>2x Ceviche de Camarón</span>
+                <span style="font-weight: 600;">$25.00</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>1x Seco de Pollo</span>
+                <span style="font-weight: 600;">$9.50</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>3x Jugos Naturales</span>
+                <span style="font-weight: 600;">$7.50</span>
+              </div>
+            </div>
+          </div>
+          
+          <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 700;">
+              <span>Total:</span>
+              <span>$42.00</span>
+            </div>
+          </div>
+          
+          <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+            <button class="btn-mobile" style="background: rgba(42,157,143,0.1); color: var(--accent); flex: 1;" onclick="updateOrderStatus('${orderId}', 'ready')">
+              <i class="fas fa-check"></i> Listo
+            </button>
+            <button class="btn-mobile btn-primary-mobile" style="flex: 1;" onclick="printOrder('${orderId}')">
+              <i class="fas fa-print"></i> Imprimir
+            </button>
+          </div>
+        </div>
+      `;
+      openModal('orderModal');
+    }
+
+    function openTableModal(tableNumber) {
+      const modalBody = document.querySelector('#tableModal .modal-body-mobile');
+      modalBody.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;">${tableNumber}</div>
+            <h3 style="margin-bottom: 0.25rem;">Mesa ${tableNumber}</h3>
+            <p style="color: var(--gray);">👥 4 personas • 💺 Interior</p>
+          </div>
+          
+          <div>
+            <h5 style="margin-bottom: 1rem; font-size: 1rem;">Acciones:</h5>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <button class="btn-mobile btn-primary-mobile" onclick="createOrderForTable(${tableNumber})">
+                <i class="fas fa-plus"></i> Crear Pedido
+              </button>
+              <button class="btn-mobile" style="background: rgba(233,196,106,0.1); color: var(--warning);">
+                <i class="fas fa-calendar"></i> Reservar
+              </button>
+              <button class="btn-mobile" style="background: rgba(255,255,255,0.05);">
+                <i class="fas fa-info-circle"></i> Ver Detalles
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      openModal('tableModal');
+    }
+
+    function openProductModal(productName) {
+      // In a real app, this would fetch product details
+      alert(`Detalles de ${productName}\n\nPrecio: $12.50\nCategoría: Entradas\nDisponibilidad: En stock`);
+    }
+
+    function openNewOrderModal() {
+      const modalBody = document.querySelector('#orderModal .modal-body-mobile');
+      modalBody.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <h3 style="text-align: center;">Nuevo Pedido</h3>
+          
+          <div class="input-group-mobile">
+            <label class="input-label-mobile">Número de Mesa</label>
+            <select class="input-field-mobile">
+              <option value="">Seleccionar mesa...</option>
+              <option value="1">Mesa 1</option>
+              <option value="2">Mesa 2</option>
+              <option value="3">Mesa 3</option>
+              <option value="4">Mesa 4</option>
+              <option value="5">Mesa 5</option>
+              <option value="6">Mesa 6</option>
+            </select>
+          </div>
+          
+          <div class="input-group-mobile">
+            <label class="input-label-mobile">Cliente</label>
+            <input type="text" class="input-field-mobile" placeholder="Nombre del cliente">
+          </div>
+          
+          <div>
+            <h5 style="margin-bottom: 1rem; font-size: 1rem;">Agregar Productos:</h5>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <button class="btn-mobile" style="background: rgba(255,255,255,0.05); justify-content: flex-start;">
+                <i class="fas fa-plus"></i> Ceviche de Camarón - $12.50
+              </button>
+              <button class="btn-mobile" style="background: rgba(255,255,255,0.05); justify-content: flex-start;">
+                <i class="fas fa-plus"></i> Seco de Pollo - $9.50
+              </button>
+              <button class="btn-mobile" style="background: rgba(255,255,255,0.05); justify-content: flex-start;">
+                <i class="fas fa-plus"></i> Churrasco - $15.00
+              </button>
+            </div>
+          </div>
+          
+          <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+            <button class="btn-mobile" style="background: rgba(255,255,255,0.05); flex: 1;" onclick="closeModal('orderModal')">
+              Cancelar
+            </button>
+            <button class="btn-mobile btn-primary-mobile" style="flex: 1;" onclick="createNewOrder()">
+              <i class="fas fa-check"></i> Crear
+            </button>
+          </div>
+        </div>
+      `;
+      openModal('orderModal');
+    }
+
+    function openNewInvoiceModal() {
+      alert('Función: Crear nueva factura\n\nEn la versión completa, aquí se abriría el formulario para crear una nueva factura electrónica.');
+    }
+
+    function openScannerModal() {
+      alert('Función: Escanear QR\n\nEn la versión completa, aquí se activaría la cámara para escanear códigos QR de mesas o productos.');
+    }
+
+    // Demo functions
+    function updateOrderStatus(orderId, status) {
+      alert(`Pedido ${orderId} actualizado a: ${status.toUpperCase()}`);
+      closeModal('orderModal');
+    }
+
+    function printOrder(orderId) {
+      alert(`Imprimiendo comanda para ${orderId}...`);
+    }
+
+    function createOrderForTable(tableNumber) {
+      alert(`Creando nuevo pedido para Mesa ${tableNumber}...`);
+      closeModal('tableModal');
+      showView('orders');
+    }
+
+    function createNewOrder() {
+      alert('Nuevo pedido creado exitosamente!');
+      closeModal('orderModal');
+      showView('orders');
+    }
+
+    function generateReport(type) {
+      const reportNames = {
+        'sales': 'Reporte de Ventas',
+        'inventory': 'Reporte de Inventario',
+        'products': 'Productos Más Vendidos',
+        'clients': 'Reporte de Clientes'
+      };
+      alert(`Generando ${reportNames[type]}...\n\nEl reporte se descargará en formato PDF.`);
+    }
+
+    function saveSettings() {
+      alert('Configuración guardada exitosamente!');
+    }
+
+    // Tab functionality
+    document.querySelectorAll('.tab-mobile').forEach(tab => {
+      tab.addEventListener('click', function() {
+        const parent = this.parentElement;
+        parent.querySelectorAll('.tab-mobile').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        
+        // In a real app, this would filter content
+        if (this.dataset.filter || this.dataset.category || this.dataset.status) {
+          // Filter functionality would go here
+          console.log('Filter applied:', this.dataset.filter || this.dataset.category || this.dataset.status);
+        }
+      });
+    });
+
+    // Search functionality
+    const menuSearch = document.getElementById('menuSearch');
+    if (menuSearch) {
+      menuSearch.addEventListener('input', function() {
+        // In a real app, this would filter menu items
+        console.log('Searching for:', this.value);
+      });
+    }
+
+    // Hide swipe hint after 5 seconds
+    setTimeout(() => {
+      const swipeHint = document.getElementById('swipeHint');
+      if (swipeHint) {
+        swipeHint.style.opacity = '0';
+        setTimeout(() => {
+          swipeHint.style.display = 'none';
+        }, 500);
+      }
+    }, 5000);
+
+    // Handle back button on Android
+    if (window.history && window.history.pushState) {
+      window.history.pushState(null, null, window.location.href);
+      window.onpopstate = function() {
+        window.history.go(1);
+      };
+    }
+
+    // Prevent zoom on double tap
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', function(event) {
+      const now = (new Date()).getTime();
+      if (now - lastTouchEnd <= 300) {
+        event.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, false);
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      // Add slide-in animations
+      const elements = document.querySelectorAll('.slide-in');
+      elements.forEach((el, index) => {
+        el.style.animationDelay = `${index * 0.1}s`;
+      });
+    });
+  </script>
+</body>
+</html>
